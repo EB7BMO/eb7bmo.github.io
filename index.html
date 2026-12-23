@@ -12,7 +12,7 @@
 
     <script>
         function pedirDatos() {
-            fetch('https://leosevilla.es')
+            fetch('https://leosevilla.es/apigithub.php')
                 .then(respuesta => respuesta.json())
                 .then(datos => {
                     document.getElementById('estado').textContent = datos.estado;
