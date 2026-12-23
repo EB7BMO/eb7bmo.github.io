@@ -1,1 +1,31 @@
-<h1>Pagina personal de EB7BMO</h1>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>EB7BMO - Web Híbrida</title>
+</head>
+<body>
+    <h1>Página estática alojada en GitHub</h1>
+    <p>Estado del servidor local: <strong id="estado">Conectando...</strong></p>
+    <p>Hora en mi servidor PHP: <strong id="hora">--:--:--</strong></p>
+    <button onclick="pedirDatos()">Actualizar datos</button>
+
+    <script>
+        function pedirDatos() {
+            fetch('https://leosevilla.es')
+                .then(respuesta => respuesta.json())
+                .then(datos => {
+                    document.getElementById('estado').textContent = datos.estado;
+                    document.getElementById('hora').textContent = datos.hora_servidor + ' (' + datos.fecha + ')';
+                })
+                .catch(error => {
+                    document.getElementById('estado').textContent = 'Error de conexión con el servidor';
+                    console.error(error);
+                });
+        }
+
+        // Ejecutar nada más abrir la página
+        pedirDatos();
+    </script>
+</body>
+</html>
