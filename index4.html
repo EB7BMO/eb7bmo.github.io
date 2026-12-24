@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EB7BMO - Estación de Radioaficionado</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="brand" data-target="inicio">
+                📻 <span>EB7BMO</span>
+            </a>
+            <ul class="nav-links">
+                <li><button class="nav-btn activo" data-target="inicio">Inicio</button></li>
+                <li><button class="nav-btn" data-target="cluster">DX Cluster</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+
+        <!-- SECCIÓN INICIO -->
+        <section id="sec-inicio" class="seccion activa">
+            <div class="hero">
+                <h1>EB7BMO</h1>
+                <p>Bienvenido a mi espacio personal de radioafición. Herramientas, actividad en bandas y monitoreo DX en tiempo real.</p>
+                <button class="btn-cta" data-target="cluster">Ver DX Cluster en Vivo →</button>
+            </div>
+
+            <div class="grid-info">
+                <div class="card">
+                    <h3>📍 Datos de Estación</h3>
+                    <ul>
+                        <li><strong>Indicativo:</strong> EB7BMO</li>
+                        <li><strong>Distrito:</strong> EA7 · Andalucía</li>
+                        <li><strong>Grid Locator:</strong> IM77</li>
+                        <li><strong>QSL:</strong> LoTW / eQSL / Directa</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h3>📡 Actividad Habitual</h3>
+                    <p>Operando principalmente en bandas de HF (40m, 20m, 15m, 10m) y VHF/UHF en modos SSB, CW y digitales (FT8 / FT4).</p>
+                </div>
+
+                <div class="card">
+                    <h3>🛠️ Herramientas</h3>
+                    <p>Consulta los últimos spots recibidos directamente desde la red DX Cluster en la pestaña superior.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DX CLUSTER -->
+        <section id="sec-cluster" class="seccion">
+            <div class="cluster-header">
+                <h2>📡 DX Cluster en Vivo</h2>
+                <div class="status-bar">
+                    <span id="badge-estado" class="badge-estado">
+                        <span class="dot"></span>
+                        <span id="texto-estado">Conectando...</span>
+                    </span>
+                    <span>Act: <strong id="ultima-act" class="mono">--:--:--</strong></span>
+                </div>
+            </div>
+
+            <div class="filtros">
+                <button class="btn-banda activo" data-banda="TODAS">Todas</button>
+                <button class="btn-banda" data-banda="160m">160m</button>
+                <button class="btn-banda" data-banda="80m">80m</button>
+                <button class="btn-banda" data-banda="40m">40m</button>
+                <button class="btn-banda" data-banda="30m">30m</button>
+                <button class="btn-banda" data-banda="20m">20m</button>
+                <button class="btn-banda" data-banda="17m">17m</button>
+                <button class="btn-banda" data-banda="15m">15m</button>
+                <button class="btn-banda" data-banda="12m">12m</button>
+                <button class="btn-banda" data-banda="10m">10m</button>
+                <button class="btn-banda" data-banda="6m">6m</button>
+                <button class="btn-banda" data-banda="2m">2m</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hora (UTC)</th>
+                            <th>Spotter</th>
+                            <th>Frecuencia</th>
+                            <th>Banda</th>
+                            <th>DX Call</th>
+                            <th>Comentario</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-spots">
+                        <tr>
+                            <td colspan="6" class="mensaje-vacio">Esperando datos del cluster...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>73 de <strong>EB7BMO</strong></p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
