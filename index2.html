@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DX Cluster - Prueba</title>
+</head>
+<body>
+
+    <h1>DX Cluster en Tiempo Real</h1>
+    <p>Estado: <strong id="estado">Cargando...</strong> | Última actualización: <span id="ultima-act">-</span></p>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+            <tr>
+                <th>Hora (UTC)</th>
+                <th>Spotter</th>
+                <th>Frecuencia</th>
+                <th>Banda</th>
+                <th>DX Call</th>
+                <th>Comentario</th>
+            </tr>
+        </thead>
+        <tbody id="tabla-spots">
+            <tr>
+                <td colspan="6">Esperando datos...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <script>
+        const API_URL = "https://leosevilla.es/github/api/spots.php";
+        const tabla = document.getElementById("tabla-spots");
+        const estado = document.getElementById("estado");
+        const ultimaAct = document.getElementById("ultima-act");
+        const spotsVistos = new Set();
+        let primeraCarga = true;
+
+        async function cargarSpots() {
+            try {
+                // Añadimos un parámetro de tiempo para evitar que el navegador guarde caché
+                const respuesta = await fetch(`${API_URL}?t=${Date.now()}`);
+                
+                if (!respuesta.ok) {
+                    throw new Error(`Error HTTP: ${respuesta.status}`);
+                }
+
+                const datos = await respuesta.json();
+                const listaSpots = datos?.spots?.spots || [];
+
+                if (primeraCarga) {
+                    tabla.innerHTML = "";
+                    primeraCarga = false;
+                }
+
+                // Recorremos del más antiguo al más nuevo para que los últimos queden arriba
+                for (const spot of [...listaSpots].reverse()) {
+                    const idUnico = `${spot.ts}_${spot.dx_call}_${spot.spotter}_${spot.freq_str}`;
+
+                    if (!spotsVistos.has(idUnico)) {
+                        spotsVistos.add(idUnico);
+
+                        // Limpiamos los caracteres de timbre (\u0007)
+                        const comentarioLimpio = (spot.comment || "").replace(/\u0007/g, "").trim();
+
+                        const fila = document.createElement("tr");
+                        fila.innerHTML = `
+                            <td>${spot.time_utc}Z</td>
+                            <td>${spot.spotter}</td>
+                            <td>${spot.freq_str}</td>
+                            <td>${spot.band}</td>
+                            <td><strong>${spot.dx_call}</strong></td>
+                            <td>${comentarioLimpio}</td>
+                        `;
+                        tabla.prepend(fila);
+                    }
+                }
+
+                // Limitamos a 50 filas en pantalla para que no crezca infinitamente
+                while (tabla.children.length > 50) {
+                    tabla.lastElementChild.remove();
+                }
+
+                estado.textContent = "Conectado";
+                ultimaAct.textContent = new Date().toLocaleTimeString();
+
+            } catch (error) {
+                console.error("Fallo al obtener spots:", error);
+                estado.textContent = "Error de conexión (revisa CORS o la URL)";
+            }
+        }
+
+        // Primera carga inmediata y luego cada 5 segundos
+        cargarSpots();
+        setInterval(cargarSpots, 5000);
+    </script>
+
+</body>
+</html>
